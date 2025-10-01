@@ -49,14 +49,14 @@ def process_stitched_image():
 
     input_path = request.json["filepath"]
     if not os.path.exists(input_path):
-        return {"error": "File does not exist"}, 404
+        return {"no file": "File does not exist"}, 404
 
     # Move image to static/uploads
     output_filename = "stitched_latest.jpg"
     output_path = os.path.join(app.config['UPLOAD_FOLDER'], output_filename)
     shutil.copy(input_path, output_path)
 
-    return {"message": "Image processed", "url": f"/static/uploads/{output_filename}"}
+    return {"message": "Results", "url": f"/static/uploads/{output_filename}"}
 
 HTML_TEMPLATE = """
 <!DOCTYPE html> 
